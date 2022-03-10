@@ -35,4 +35,42 @@ Although we have not detailed the results here, you can run the get events comma
 ## Enabling the sample Services
 Now that we have deployed the sample Services, we need to enable them for ingress. For this, we have provided two .yaml files: 020-ingress-echo.yaml and 021-ingress-httpbin.yaml, both of which are within the Deployments folder.
 
-Please note
+Please note that the 020-ingress-echo.yaml has an SSL certificate integrated for HTTPS communications. The definition of this SSL is as follows:
+
+    apiVersion: v1
+    kind: Secret
+    metadata:
+      name: echo-secret
+      namespace: echo
+    type: kubernetes.io/tls
+    data:
+      tls.crt: LS0tLS...
+      tls.key: LS0tLS...
+
+In the current example configuration, the EdgeADC API server address is `192.168.2.132`, and the Virtual Service IP for Kubernetes endpoint access is `192.168.2.135`. You may have changed this for your infrastructure requirements. The Kub-IC ingress controller creates the following when a service is enabled.
+
+* An Ingress VIP/VS (*in our case, 192.168.2.135*) - this is directed a Real Server which is the private internal VIP (*see next item*)
+* A private internal VIP that starts with a 127 octet, and uses the last three octets of the Ingress VIP - so in this case 127.168.2.132
+* The Real Servers, which are the IP address of the Pods comprising the Service
+* A flightPATH rule(s) as specified in the Service .yaml file
+
+On enabling the sample services, you can examine how the Kub-IC ingress controller works by looking at the log output. We have provided a diagnostic script within the Scripts folder for this purpose, called *ingress-diag.sh*.
+
+On running this, you will see something like the example below:
+
+    2021-10-04 18:29:53 +0000 [14] [info ] edge/manager/web: Received request to return version of applied YAML config
+    2021-10-04 18:29:53 +0000 [14] [info ] edge/manager/web: Return config version: 0
+    2021-10-04 18:29:54 +0000 [275] [warn ] edge/clientapi/request/flightpath: ALB API request to drag-n-drop FPs raised a warning in manage_vs_fps(): 'Terminal flightPATH rule Kubernetes Ingress 1633372143.20388 can prevent later rules from running.'
+    2021-10-04 18:29:54 +0000 [14] [info ] edge/clientapi/feed: Created and enabled flightPATH 'Kubernetes Ingress 1633372143.20388' for 192.168.2.135/255.255.255.255:80
+    2021-10-04 18:29:54 +0000 [14] [info ] edge/clientapi/feed: VS 192.168.2.135/255.255.255.255:80 is completely configured
+    2021-10-04 18:29:54 +0000 [14] [info ] edge/clientapi/feed: Determine and configure VSs that are not created...
+    2021-10-04 18:29:54 +0000 [14] [info ] edge/clientapi/feed: No new VSs to add
+    2021-10-04 18:29:54 +0000 [14] [info ] edge/clientapi/feed: Provide applied config version: 1
+    2021-10-04 18:29:54 +0000 [14] [info ] edge/clientapi/feed: 
+    2021-10-04 18:29:54 +0000 + -------------------------------------------------------
+    2021-10-04 18:29:54 +0000 + Congrats! Feeding done. Config version in use is 1.
+    2021-10-04 18:29:54 +0000 + -------------------------------------------------------
+    2021-10-04 18:29:57 +0000 [14] [info ] edge/manager/web: Received request to return version of applied YAML config
+    2021-10-04 18:29:57 +0000 [14] [info ] edge/manager/web: Return config version: 1
+
+The next section will deal with scaling Services up and down.
