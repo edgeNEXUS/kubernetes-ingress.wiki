@@ -1,7 +1,6 @@
 # What is an Ingress Controller?
 The Kubernetes Ingress Controller (Kub-IC) is a highly specialized load balancing technology specifically designed for Kubernetes environments that alleviate the difficulties associated with traffic routing application traffic, providing a bridge between the Kubernetes services and the outside world.
 # How does the Kub-IC Ingress Controller work?
-![](https://edgenexus.io/docs/gh-wiki-images/Kubernetes%20Overview.jpg)
 
 The above diagram shows where the Kub-IC ingress controller resides, and the information below explains how it works.
 
