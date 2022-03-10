@@ -32,7 +32,7 @@ In order to check that the deployment process has been successful, the following
 
 Although we have not detailed the results here, you can run the get events command for the httpbin Service.
 
-## Enabling the sample Services
+# Enabling the sample Services
 Now that we have deployed the sample Services, we need to enable them for ingress. For this, we have provided two .yaml files: 020-ingress-echo.yaml and 021-ingress-httpbin.yaml, both of which are within the Deployments folder.
 
 Please note that the 020-ingress-echo.yaml has an SSL certificate integrated for HTTPS communications. The definition of this SSL is as follows:
