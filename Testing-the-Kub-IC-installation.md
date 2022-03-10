@@ -54,6 +54,15 @@ In the current example configuration, the EdgeADC API server address is `192.168
 * The Real Servers, which are the IP address of the Pods comprising the Service
 * A flightPATH rule(s) as specified in the Service .yaml file
 
+#### See the example image below showing the VIP/VS created and the Real Servers (Pods).
+![](https://edgenexus.io/docs/gh-wiki-images/Showing%20Pods.jpg)
+
+#### See the example image below showing the flightPATH rule created.
+![](https://edgenexus.io/docs/gh-wiki-images/Showing%20FP%20Rules.jpg)
+
+#### See the example image below showing the allocation of the flightPATH rule to the VIP/VS.
+![](https://edgenexus.io/docs/gh-wiki-images/Showing%20FP%20Rule%20Allocation.jpg)
+
 On enabling the sample services, you can examine how the Kub-IC ingress controller works by looking at the log output. We have provided a diagnostic script within the Scripts folder for this purpose, called *ingress-diag.sh*.
 
 On running this, you will see something like the example below:
@@ -74,3 +83,22 @@ On running this, you will see something like the example below:
     2021-10-04 18:29:57 +0000 [14] [info ] edge/manager/web: Return config version: 1
 
 The next section will deal with scaling Services up and down.
+
+# Scaling and Removing Services
+
+We can test to see what happens when Services are scaled or removed.
+
+When you issue a `kubectl scale` command, the Kub-IC ingress controller will automatically detect this, and send commands to the EdgeADC via its API. These commands will automatically create the appropriate Real Servers for the Pod changes, together with any flightPATH rule changes.
+
+    kubectl scale --replicas=2 deployment/echo-deployment -n echo
+    kubectl scale --replicas=2 deployment/httpbin -n httpbin
+
+When you remove a Service, all associated elements within the EdgeADC will also be removed automatically. You can test this using the following commands:
+
+    kubectl delete ingress echo-ingress -n echo
+    kubectl delete deployments echo-deployment -n echo
+
+    kubectl delete ingress httpbin-ingress -n httpbin
+    kubectl delete deployments httpbin -n httpbin
+
+We welcome users to post in the Discussion section with any ideas or issues.
