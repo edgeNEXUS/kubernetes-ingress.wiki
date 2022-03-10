@@ -8,7 +8,7 @@ The Edgenexus Kub-IC ingress controller works in conjunction with the Edgenexus 
 In order to be able to load balance the Kubernetes endpoints, we need to enable the Kub-IC controller to talk to the EdgeADC.
 
 ## Step 1 - RESTful API Paths
-Open a command console and run the commands shown below to enable Kub-IC to use custom TEST resource paths on the Kubernetes API server.
+Open a command console and run the commands shown below to enable Kub-IC to use custom REST resource paths on the Kubernetes API server.
 
 `kubectl apply -f common/crds/k8s.edgenexus.io_globalconfigurations.yaml`  
 `kubectl apply -f common/crds/k8s.edgenexus.io_policies.yaml`  
