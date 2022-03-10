@@ -24,11 +24,11 @@ Within the Deployments folder there is a file called `deploy-edgenexus-ic-cloud.
 
 You will need to download this file to your Kubernetes system and edit it prior to deployment. Find the following line items and edit the values accordingly to suit your EdgeADC installation.
 
-* loadBalancerIP: 192.168.2.132 (This is the management IP address for the EdgeADC)
-* -edge-balancer-ip=192.168.2.132 (This is the management IP address for the EdgeADC)
-* -edge-external-ip=192.168.2.135 (This is the Ingress VIP that will be used for the Services)
-* -edge-balancer-user= admin (change this only if you have changed the admin login name)
-* -edge-balancer-pass=jetnexus (change this if you have changed the password for the admin user)
+`loadBalancerIP: 192.168.2.132` *(This is the management IP address for the EdgeADC)*  
+`-edge-balancer-ip=192.168.2.132` *(This is the management IP address for the EdgeADC)*  
+`-edge-external-ip=192.168.2.135` *(This is the Ingress VIP that will be used for the Services)*  
+`-edge-balancer-user=admin` *(change this only if you have changed the admin login name)*  
+`-edge-balancer-pass=jetnexus` *(change this if you have changed the password for the admin user)*  
 
 Once you have made the changes, we can issue the deploy command. From within the command line console type:
 
