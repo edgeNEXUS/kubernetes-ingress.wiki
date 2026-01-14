@@ -1,74 +1,51 @@
-# What is an Ingress Controller?
-The Kubernetes Ingress Controller (Kub-IC) is a highly specialized load balancing technology specifically designed for Kubernetes environments that alleviate the difficulties associated with traffic routing application traffic, providing a bridge between the Kubernetes services and the outside world.
-# How does the Kub-IC Ingress Controller work?
-![](https://edgenexus.io/docs/gh-wiki-images/Kubernetes%20Overview.jpg)
+# Installing the Ingress Controller
 
-The above diagram shows where the Kub-IC ingress controller resides, and the information below explains how it works.
+The EdgeNEXUS Kubernetes Ingress Controller runs inside your cluster and configures an EdgeNEXUS ADC that is reachable from the controller Pod(s).
 
-The Kub-IC ingress controller is much like a gateway that directs traffic as instructed by the EdgeADC to specific Pods operating on the K8 cluster.
+## Before you start
 
-The Kub-IC ingress controller works as a unified system with the EdgeADC outside the Kubernetes platform. Kub-IC automatically creates the virtual services and associated settings, including the ‘real servers’, the representative Pods within Kubernetes.
+- Confirm Kubernetes 1.19+.
+- Confirm your EdgeNEXUS ADC management endpoint is reachable from the controller namespace.
+- Decide whether you are installing via Helm (recommended) or applying the example manifests.
 
-The Kub-IC ingress controller is equipped with a monitoring methodology to ascertain the health and availability of Pods running in the load-balanced group and automatically adjusts the load balancing policies accordingly. As Pods are replicated or removed, Kub-IC talks to the EdgeADC using its API and configures the EdgeADC accordingly.
+Repository references:
 
-The Kub-IC ingress controller performs on both Layer 4 and Layer 7 topologies, enabling you to utilize all the functionality and power of the EdgeADC, including flightPATH, GSLB, and WAF.
+- `deployments/` (example YAML): `https://github.com/edgeNEXUS/kubernetes-ingress/tree/main/deployments`
+- `charts/edgenexus-ingress` (Helm): `https://github.com/edgeNEXUS/kubernetes-ingress/tree/main/charts/edgenexus-ingress`
 
+If your repository default branch is still `master`, substitute `main` in the URLs above.
 
-# Installation Pre-Checks
-Within the Github space, you will find the following folders that are important for a proper installation of Kub-IC. It is important that you follow the steps shown.
-* Deployments Folder ([link](https://github.com/edgeNEXUS/kubernetes-ingress/tree/master/deployments))
-* Scripts Folder ([link](https://github.com/edgeNEXUS/kubernetes-ingress/tree/master/scripts))
+## Install with Helm (recommended)
 
-# Installation using the kubectl command
-The Edgenexus Kub-IC ingress controller works in conjunction with the Edgenexus EdgeADC load balancer that resides outside of the Kubernetes network.
-In order to be able to load balance the Kubernetes endpoints, we need to enable the Kub-IC controller to talk to the EdgeADC.
+```bash
+helm install edgenexus-ingress ./charts/edgenexus-ingress
+```
 
-## Step 1 - RESTful API Paths
-Open a command console and run the commands shown below to enable Kub-IC to use custom REST resource paths on the Kubernetes API server.
+## Install with kubectl (example manifests)
 
-`kubectl apply -f common/crds/k8s.edgenexus.io_globalconfigurations.yaml`  
-`kubectl apply -f common/crds/k8s.edgenexus.io_policies.yaml`  
-`kubectl apply -f common/crds/k8s.edgenexus.io_transportservers.yaml`  
-`kubectl apply -f common/crds/k8s.edgenexus.io_virtualserverroutes.yaml`  
-`kubectl apply -f common/crds/k8s.edgenexus.io_virtualservers.yaml`  
+1) Apply CRDs (if you plan to use EdgeNEXUS CRDs):
 
-You can prefix the location of the file with `https://github.com/edgeNEXUS/kubernetes-ingress/blob/master/deployments/`, or you can download the folder to your local system. We recommend the pre-fix method to ensure that you always use the latest files.
+```bash
+kubectl apply -f deployments/common/crds/
+```
 
-## Step 2 - Deploying the Kub-IC Ingress Controller
+2) Deploy the controller:
 
-Within the Deployments folder there is a file called `deploy-edgenexus-ic-cloud.yaml`. Download link [here](https://github.com/edgeNEXUS/kubernetes-ingress/blob/master/deployments/deploy-edgenexus-ic-cloud.yaml).
+```bash
+kubectl apply -f deployments/deploy-edgenexus-ic-cloud.yaml
+```
 
-You will need to download this file to your Kubernetes system and edit it prior to deployment. Find the following line items and edit the values accordingly to suit your EdgeADC installation.
+3) Update the deployment arguments for your environment:
 
-`loadBalancerIP: 192.168.2.132` *(This is the management IP address for the EdgeADC)*  
-`-edge-balancer-ip=192.168.2.132` *(This is the management IP address for the EdgeADC)*  
-`-edge-external-ip=192.168.2.135` *(This is the Ingress VIP that will be used for the Services)*  
-`-edge-balancer-user=admin` *(change this only if you have changed the admin login name)*  
-`-edge-balancer-pass=jetnexus` *(change this if you have changed the password for the admin user)*  
+- `-edge-balancer-ip` (ADC management IP)
+- `-edge-external-ip` (VIP used for Services)
+- `-edge-balancer-user` / `-edge-balancer-pass` (credentials)
 
-Once you have made the changes, we can issue the deploy command. From within the command line console type:
+## Verify the install
 
-`kubectl apply -f deploy-edgenexus-ic-cloud.yaml`
-
-As the deployment proceeds, you will see the following information on-screen.
-
-`# namespace/edgenexus-ingress created`  
-`# serviceaccount/edgenexus-ingress created`  
-`# serviceaccount/edgenexus-ingress configured`  
-`# secret/edgenexus-ingress-default-server-tls created`  
-`# configmap/edgenexus-ingress created`  
-`# configmap/edgenexus-ingress-leader-election created`  
-`# clusterrole.rbac.authorization.k8s.io/edgenexus-ingress created`  
-`# clusterrolebinding.rbac.authorization.k8s.io/edgenexus-ingress created`  
-`# service/edgenexus-ingress created` 
-`# deployment.apps/edgenexus-ingress created`  
-`# ingressclass.networking.k8s.io/edgenexus created`  
-
-You can get details of the Kub-IC deployment by using the following commands:
-
-`kubectl describe svc edgenexus-ingress --namespace=edgenexus-ingress`  
-`kubectl get pods --all-namespaces`  
-`kubectl get events --namespace=edgenexus-ingress`  
-
-The Kub-IC ingress controller is now installed and ready for use.
+```bash
+kubectl get pods -n edgenexus-ingress
+kubectl get ingressclass
+kubectl logs -n edgenexus-ingress deploy/edgenexus-ingress
+```
 
