@@ -1,5 +1,9 @@
 # Installing the Ingress Controller
 
+<p align="center">
+  <img src="https://github.com/edgeNEXUS.png" alt="EdgeNEXUS" width="180" />
+</p>
+
 The EdgeNEXUS Kubernetes Ingress Controller runs inside your cluster and configures an EdgeNEXUS ADC that is reachable from the controller Pod(s).
 
 ## Before you start

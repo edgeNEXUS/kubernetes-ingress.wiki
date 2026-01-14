@@ -1,5 +1,9 @@
 # Testing the installation
 
+<p align="center">
+  <img src="https://github.com/edgeNEXUS.png" alt="EdgeNEXUS" width="180" />
+</p>
+
 Once the controller is installed and running, you can validate it with the sample manifests in `deployments/`.
 
 ## Stage 1: Deploy test Services

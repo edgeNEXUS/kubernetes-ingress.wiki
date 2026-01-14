@@ -1,4 +1,6 @@
-![Kub-IC Logo](https://edgenexus.io/docs/gh-wiki-images/KUBIC-Wide-Logo-500pxw.png)
+<p align="center">
+  <img src="https://github.com/edgeNEXUS.png" alt="EdgeNEXUS" width="240" />
+</p>
 
 # EdgeNEXUS Kubernetes Ingress Controller Wiki
 
@@ -6,12 +8,12 @@ This wiki documents the EdgeNEXUS Kubernetes Ingress Controller (sometimes refer
 
 ## Quick links
 
-- **Getting started**: `Installing-the-Kub-IC-Ingress-Controller.md`
-- **Validate your install**: `Testing-the-Kub-IC-installation.md`
-- **Configuration**: `Configuration.md`
-- **Helm chart**: `Helm-Chart.md`
-- **Gateway API (experimental)**: `Gateway-API.md`
-- **Troubleshooting**: `Troubleshooting.md`
+- [Getting started](Installing-the-Kub-IC-Ingress-Controller)
+- [Validate your install](Testing-the-Kub-IC-installation)
+- [Configuration](Configuration)
+- [Helm chart](Helm-Chart)
+- [Gateway API (experimental)](Gateway-API)
+- [Troubleshooting](Troubleshooting)
 
 ## Reference
 
